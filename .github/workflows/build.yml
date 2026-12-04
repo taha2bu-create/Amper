@@ -2,7 +2,6 @@ name: Build APK
 on:
   workflow_dispatch:
   push:
-    paths: ["amper-android-v2.zip"]
 permissions:
   contents: write
 jobs:
@@ -17,7 +16,7 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: 8.7
-      - run: unzip -q amper-android-v2.zip
+      - run: unzip -q "$(find . -maxdepth 2 -name '*.zip' | head -n1)"
       - run: cd amper-android && gradle assembleDebug --no-daemon
       - uses: softprops/action-gh-release@v2
         with:
